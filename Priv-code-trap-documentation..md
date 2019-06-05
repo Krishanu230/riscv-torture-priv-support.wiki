@@ -29,5 +29,19 @@ ao(x10) at this point, contains the trap frame's address so we store this info i
 Whenever we trap we create a new trapframe, or whenever we call another fn we create a new stack frame. This in turn results in the fact that the value of s0(frame pointer) is bound to change upon every trap entry and fn calls. This happens before we could even save the registers on the trap frame as we need to make space for the trap frame. 
 Here line 10645 show that value of s0 changes before the saving-the-register part.
 ![s0valuechange](https://user-images.githubusercontent.com/7608868/58935921-2b1cf500-878c-11e9-8658-0392b645fce5.png) 
+
 A temporary fix for this problem would be to remove s0 from the available pool of registers for test sequence code (pseg_0 and pseg_1)
 ![remove s0](https://user-images.githubusercontent.com/7608868/58935920-2b1cf500-878c-11e9-98df-26d290a9edad.png)
+
+Useful Commands :
+
+_**Change sequence mix:**_ Edit Torture/config.
+
+_**Generate only asm file**_: sbt: `generator/run`
+
+_**generate and run on spike**_: sbt: `testrun/run`
+
+_**generate and run both on spike and rtlsim:**_ sbt: `testrun/run -c /home/k/rocket-chip/emulator/emulator-freechips.rocketchip.system-DefaultConfig` (change the path as per your req)
+
+**_compile a custom assembly file in virtual env:_** 
+`riscv64-unknown-elf-gcc -nostdlib -nostartfiles -mcmodel=medany -DENTROPY=0xd127c7f -I/home/k/rocket-chip/torture/env/v -T/home/k/rocket-chip/torture/env/v/link.ld /home/k/rocket-chip/torture/env/v/entry.S /home/k/rocket-chip/torture/env/v/*.c test.S -o test.run` (change the paths as per your req)
