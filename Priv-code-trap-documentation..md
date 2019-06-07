@@ -21,7 +21,7 @@ ao(x10) at this point, contains the trap frame's address so we store this info i
 ![savex10_run_jumpto_pop](https://user-images.githubusercontent.com/7608868/58935923-2bb58b80-878c-11e9-8060-71bc87eb8672.png) 
 
 
-**Step 4:**  pop_tf restores the whole register state to the initial state ie the state before entering the trap, updates the sepc, and srets. The execution then continues on with the pseg_0 code until it hits the test end. Then the execution jumps to RVTEST_PASS macro which calls the final ecall.
+**Step 4:**  pop_tf restores the whole register state to the initial state ie the state before entering the trap, updates the sepc, and srets. The execution then continues on with the pseg_0 code until it hits the test end. Then the execution jumps to RVTEST_PASS macro which calls the final ecall(gp=0).
 
 ![poptf](https://user-images.githubusercontent.com/7608868/58935919-2b1cf500-878c-11e9-99b8-b993a4a8c461.png)
 
@@ -30,7 +30,7 @@ Whenever we trap we create a new trapframe, or whenever we call another fn we cr
 Here line 10645 show that value of s0 changes before the saving-the-register part.
 ![s0valuechange](https://user-images.githubusercontent.com/7608868/58935921-2b1cf500-878c-11e9-8658-0392b645fce5.png) 
 
-A temporary fix for this problem would be to remove s0 from the available pool of registers for test sequence code (pseg_0 and pseg_1)
+A temporary fix to this problem would be to remove s0 from the available pool of registers for test sequence code (pseg_0 and pseg_1)
 ![remove s0](https://user-images.githubusercontent.com/7608868/58935920-2b1cf500-878c-11e9-98df-26d290a9edad.png)
 
 Useful Commands :
